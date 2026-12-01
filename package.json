@@ -1,0 +1,27 @@
+{
+  "name": "bootdotdev_chirpy",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "build": "npx tsc",
+    "start": "node dist/index.js",
+    "dev": "npx tsc && node dist/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vladmocanualexandru/bootdotdev_chirpy.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/vladmocanualexandru/bootdotdev_chirpy/issues"
+  },
+  "homepage": "https://github.com/vladmocanualexandru/bootdotdev_chirpy#readme",
+  "description": "",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
