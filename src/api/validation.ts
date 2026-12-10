@@ -1,48 +1,45 @@
-import {Request, Response} from "express";
+import { Request, Response } from "express";
+import { BadRequestError } from "../middleware/error.js";
 
 type responseErrorData = {
     error: string;
 };
 
 type responseValidationData = {
-    valid: boolean;
+    cleanedBody: string;
 };
 
 export async function handlerValidateChirp(req: Request, res: Response) : Promise<void>{
-    let body = "";
 
-    req.on("data", chunk => {
-        body += chunk;
-    });
+    type requestBody = {
+        body: string;
+    };
 
-    req.on("end", () => {
-        try {
-            const parsedBody = JSON.parse(body) as { body: string};
+    const reqBody:requestBody = req.body
 
-            if (parsedBody.body.length > 140) {
-                throw new Error("Chirp is too long");
-            }
+    if (reqBody.body.length > 140) {
+        throw new BadRequestError("Chirp is too long. Max length is 140");
+    }
 
-            const respBody: responseValidationData = {
-                valid: true
-            };
+    const reqBodyWords = reqBody.body.split(" ");
+    const cleanedWords = [];
 
-            res.header("Content-Type", "application/json");
-            const respBodyJson = JSON.stringify(respBody);
-
-            res.status(200).send(respBodyJson);
-            return;
-            
-        } catch (error) {
-            const respBody: responseErrorData = {
-                error: (error as Error).message
-            };
-
-            res.header("Content-Type", "application/json");
-            const respBodyJson = JSON.stringify(respBody);
-
-            res.status(400).send(respBodyJson);
-            return;
+    const badWords = ["kerfuffle", "sharbert", "fornax"]
+    for (const word of reqBodyWords) {
+        if (badWords.includes(word.toLowerCase()) && !word.endsWith("!")) {
+            cleanedWords.push("****");
+        } else {
+            cleanedWords.push(word);
         }
-    });
+    }
+
+    const respBody: responseValidationData = {
+        cleanedBody: cleanedWords.join(" ")
+    };
+
+    res.header("Content-Type", "application/json");
+    const respBodyJson = JSON.stringify(respBody);
+
+    res.status(200).send(respBodyJson);
+    return;
 }
