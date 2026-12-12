@@ -8,6 +8,20 @@
       "when": 1796929027932,
       "tag": "0000_youthful_hannibal_king",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796995858733,
+      "tag": "0001_plain_wild_child",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797000370742,
+      "tag": "0002_typical_centennial",
+      "breakpoints": true
     }
   ]
 }
